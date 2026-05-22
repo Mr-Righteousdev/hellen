@@ -173,17 +173,26 @@
 
     #hero {
       min-height: 100vh; display: flex; align-items: center;
-      background: linear-gradient(135deg, #0d2118 0%, #1e7c3a 60%, #5cb944 100%);
       padding-top: 120px; color: var(--bg-primary); position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0d2118 0%, #1e7c3a 60%, #5cb944 100%);
     }
 
     #hero::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background-image: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
-      pointer-events: none;
+      content: ''; position: absolute; inset: 0;
+      background: url('images/hero.jpeg') center/cover no-repeat;
+      filter: blur(4px) saturate(1.1);
+      z-index: 0;
     }
 
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+    #hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(13,33,24,0.88) 0%, rgba(30,124,58,0.78) 60%, rgba(92,185,68,0.65) 100%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; position: relative; z-index: 2; }
 
     .hero-content { opacity: 0; transform: translateY(30px); animation: heroFadeIn 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
 
@@ -211,14 +220,16 @@
     .offers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .offer-card { padding: 32px 24px; border-radius: 16px; border: 1px solid var(--border-subtle); text-align: center; transition: var(--transition-smooth); background-color: var(--bg-primary); box-shadow: var(--card-shadow); }
     .offer-card:hover { transform: translateY(-6px); box-shadow: var(--card-shadow-hover); border-color: var(--accent-green); }
-    .offer-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .offer-icon { width: 100%; height: 160px; border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .offer-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .offer-card h4 { font-size: 1.15rem; margin-bottom: 8px; }
     .offer-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .gallery-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); background-color: var(--bg-soft); transition: var(--transition-smooth); }
     .gallery-item:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
-    .gallery-img { width: 100%; height: 220px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--accent-green); }
+    .gallery-img { width: 100%; height: 220px; overflow: hidden; background-color: var(--bg-soft); }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gallery-caption { padding: 16px 20px; font-weight: 600; color: var(--text-heading); text-align: center; }
 
     .home-intro { background-color: var(--bg-primary); text-align: center; }
@@ -577,22 +588,22 @@
         </div>
         <div class="offers-grid">
           <div class="offer-card">
-            <div class="offer-icon">🛒</div>
+            <div class="offer-icon"><img src="images/groceryshopping.jpeg" alt="Grocery Shopping"></div>
             <h4>Grocery Shopping</h4>
             <p>Fresh produce, quality meats, dairy, bakery, beverages, household essentials — we stock it all at fair prices.</p>
           </div>
           <div class="offer-card">
-            <div class="offer-icon">🚚</div>
+            <div class="offer-icon"><img src="images/homedelivery.jpeg" alt="Home Delivery"></div>
             <h4>Home Delivery</h4>
             <p>Order via WhatsApp and we'll pick, pack, and deliver your groceries straight to your doorstep in Kampala.</p>
           </div>
           <div class="offer-card">
-            <div class="offer-icon">🍽️</div>
+            <div class="offer-icon"><img src="images/restaurant.jpeg" alt="Restaurant & Food Court"></div>
             <h4>Restaurant & Food Court</h4>
             <p>Enjoy freshly prepared local and international meals at our in-store food court — quick, tasty, and affordable.</p>
           </div>
           <div class="offer-card">
-            <div class="offer-icon">📦</div>
+            <div class="offer-icon"><img src="images/packaging.jpeg" alt="Packaging Services"></div>
             <h4>Packaging Services</h4>
             <p>Need something gift-wrapped or carefully packed? We handle it with care for your convenience.</p>
           </div>
@@ -608,27 +619,27 @@
         </div>
         <div class="gallery-grid">
           <div class="gallery-item">
-            <div class="gallery-img">🛍️</div>
+            <div class="gallery-img"><img src="images/shoppingaisles.jpeg" alt="Shopping Aisles"></div>
             <div class="gallery-caption">Shopping Aisles</div>
           </div>
           <div class="gallery-item">
-            <div class="gallery-img">🥦</div>
+            <div class="gallery-img"><img src="images/freshproduce.jpeg" alt="Fresh Produce Section"></div>
             <div class="gallery-caption">Fresh Produce Section</div>
           </div>
           <div class="gallery-item">
-            <div class="gallery-img">🛒</div>
+            <div class="gallery-img"><img src="images/shoppingcarts.jpeg" alt="Shopping Carts & Checkout"></div>
             <div class="gallery-caption">Shopping Carts & Checkout</div>
           </div>
           <div class="gallery-item">
-            <div class="gallery-img">🥩</div>
+            <div class="gallery-img"><img src="images/meantndiary.jpeg" alt="Meat & Dairy"></div>
             <div class="gallery-caption">Meat & Dairy</div>
           </div>
           <div class="gallery-item">
-            <div class="gallery-img">🧃</div>
+            <div class="gallery-img"><img src="images/beveragensnacks.jpeg" alt="Beverages & Snacks"></div>
             <div class="gallery-caption">Beverages & Snacks</div>
           </div>
           <div class="gallery-item">
-            <div class="gallery-img">🏪</div>
+            <div class="gallery-img"><img src="images/storefront.jpeg" alt="Store Front & Branches"></div>
             <div class="gallery-caption">Store Front & Branches</div>
           </div>
         </div>

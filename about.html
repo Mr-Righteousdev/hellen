@@ -102,6 +102,16 @@
     .timeline-year { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--accent-green); line-height: 1; margin-bottom: 4px; }
     .timeline-desc { font-size: 0.95rem; color: var(--text-muted); }
 
+    .history-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .history-cards-stack { display: flex; flex-direction: column; gap: 32px; }
+    .history-card { padding: 24px; border-radius: 16px; border: 1px solid var(--border-subtle); background-color: var(--bg-primary); box-shadow: var(--card-shadow); transition: var(--transition-smooth); }
+    .history-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: var(--accent-green); }
+    .history-icon { font-size: 2rem; margin-bottom: 12px; }
+    .history-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .history-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+    .history-image-col { border-radius: 20px; overflow: hidden; position: sticky; top: 100px; }
+    .history-image-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .ceo-card { max-width: 800px; margin: 0 auto; background-color: var(--bg-soft); border-radius: 24px; padding: 64px; border: 1px solid var(--border-subtle); text-align: center; position: relative; box-shadow: var(--card-shadow); }
     .ceo-card::before { content: '"'; font-size: 6rem; line-height: 1; color: var(--accent-green); opacity: 0.15; position: absolute; top: 24px; left: 32px; font-family: 'DM Serif Display', serif; }
     .ceo-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-green), var(--accent-lime)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 24px; }
@@ -140,8 +150,8 @@
     @keyframes whatsappPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
     .service-image img, .mv-image img { width:100%; height:100%; object-fit:cover; display:block; }
-    @media (max-width: 1024px) { .stats-wide { grid-template-columns: repeat(2, 1fr); } .mv-block { gap: 40px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } .page-banner h1 { font-size: 2.6rem; } }
-    @media (max-width: 768px) { section { padding: 64px 0; } .section-header h2 { font-size: 2.2rem; } .nav-links { display: none; } .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background-color: var(--bg-primary); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); padding: 24px; gap: 16px; border-bottom: 1px solid var(--border-subtle); z-index: 999; } .menu-toggle { display: flex; } .mv-block { grid-template-columns: 1fr; gap: 32px; text-align: center; } .mv-block:nth-child(2) .mv-image { order: -1; } .mv-image { height: 260px; font-size: 4rem; } .stats-wide { grid-template-columns: 1fr; gap: 16px; } .ceo-card { padding: 40px 24px; } .ceo-card blockquote { font-size: 1.1rem; } .page-banner { padding: 140px 0 60px; } .page-banner h1 { font-size: 2rem; } .btn-nav-contact { display: none; } }
+    @media (max-width: 1024px) { .history-wrapper { grid-template-columns: 1fr; gap: 32px; } .history-image-col { position: static; max-height: 300px; } .stats-wide { grid-template-columns: repeat(2, 1fr); } .mv-block { gap: 40px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } .page-banner h1 { font-size: 2.6rem; } }
+    @media (max-width: 768px) { .history-image-col { max-height: 250px; } section { padding: 64px 0; } .section-header h2 { font-size: 2.2rem; } .nav-links { display: none; } .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background-color: var(--bg-primary); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); padding: 24px; gap: 16px; border-bottom: 1px solid var(--border-subtle); z-index: 999; } .menu-toggle { display: flex; } .mv-block { grid-template-columns: 1fr; gap: 32px; text-align: center; } .mv-block:nth-child(2) .mv-image { order: -1; } .mv-image { height: 260px; font-size: 4rem; } .stats-wide { grid-template-columns: 1fr; gap: 16px; } .ceo-card { padding: 40px 24px; } .ceo-card blockquote { font-size: 1.1rem; } .page-banner { padding: 140px 0 60px; } .page-banner h1 { font-size: 2rem; } .btn-nav-contact { display: none; } }
     @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
   </style>
 </head>
@@ -241,6 +251,37 @@
 
     <section>
       <div class="container">
+        <div class="section-header centered">
+          <h2>Company History</h2>
+          <p>From a single store in 2003 to three thriving branches — our journey of growth and service.</p>
+        </div>
+        <div class="history-wrapper">
+          <div class="history-cards-stack">
+            <div class="history-card">
+              <div class="history-icon">📖</div>
+              <h3>Our Rich Community History</h3>
+              <p>Established in 2003, our grocery store has a rich history of serving the community. Founded by Mr. and Mrs. Kaheesi, the store initially offered basic essentials but soon expanded to include a wide range of products.</p>
+            </div>
+            <div class="history-card">
+              <div class="history-icon">🔄</div>
+              <h3>Adapting To Serve You Better</h3>
+              <p>Over the years, we've constantly adapted to changing consumer needs. We've introduced modern conveniences like online shopping and curbside pickup to make your experience more convenient and stress-free as we've grown into a modern supermarket.</p>
+            </div>
+            <div class="history-card">
+              <div class="history-icon">🏆</div>
+              <h3>Unwavering Commitment &amp; Legacy</h3>
+              <p>Despite growing from a small corner store to a modern supermarket, our commitment to quality, service, and community remains unwavering. Today, we proudly continue with Mr. Kaheesi's family legacy, dedicated to providing the best shopping experience for our customers.</p>
+            </div>
+          </div>
+          <div class="history-image-col">
+            <img src="images/historyimage.jpeg" alt="Our Company History">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
         <div class="mv-block">
           <div class="mv-image"><img src="images/man-grocery-shopping-2000-c07fdb23125843e1b55aaa2e7366a17b.jpg" alt="Our Mission"></div>
           <div class="mv-text">
@@ -251,13 +292,11 @@
         <div class="mv-block">
           <div class="mv-text">
             <h3>Our Vision</h3>
-            <p>To be the premiere grocery destination, renowned for innovation, quality, and customer delight, making healthy living accessible and convenient for all, everyday.</p>
-          </div>
-          <div class="mv-image"><img src="images/ourvision.jpg" alt="Our Vision"></div>
-          <div class="mv-text">
-            <h3>Our Vision</h3>
             <p>To become Uganda's most trusted supermarket chain, known for our commitment to quality, innovation, and community service. We envision a future where every customer leaves our store satisfied and eager to return.</p>
           </div>
+          <div class="mv-image"><img src="images/ourvision.jpg" alt="Our Vision"></div>
+        </div>
+      </div>
     </section>
 
     <section style="background-color: var(--bg-soft);">
