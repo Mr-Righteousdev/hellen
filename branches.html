@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Branches | Mega Standard Supermarket</title>
+  <meta name="description" content="Visit Standard Supermarket at 3 convenient Kampala locations — Garden City Mall, Aponye Mall, and Old Taxi Park. Open daily 8AM–9PM.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary:      #ffffff;   --bg-soft:         #f7faf4;   --bg-dark:         #0d2118;
+      --accent-green:    #1e7c3a;   --accent-lime:     #5cb944;   --accent-yellow:   #f5c400;
+      --accent-red:      #e03030;   --text-primary:    #1a1a1a;   --text-muted:      #5a6a5f;
+      --text-heading:    #0d2118;   --text-light:      #f0f5f1;   --border-subtle:   #dde8da;
+      --card-shadow:     0 12px 30px rgba(30, 124, 58, 0.08);
+      --card-shadow-hover: 0 20px 40px rgba(30, 124, 58, 0.15);
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; color: var(--text-heading); font-weight: 400; }
+    a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; position: relative; }
+    .section-header { margin-bottom: 48px; max-width: 700px; }
+    .section-header h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 16px; position: relative; display: inline-block; }
+    .section-header h2::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 60px; height: 3px; background-color: var(--accent-green); border-radius: 2px; }
+    .section-header p { font-size: 1.1rem; color: var(--text-muted); margin-top: 12px; }
+    .section-header.centered { text-align: center; margin-left: auto; margin-right: auto; }
+    .section-header.centered h2::after { left: 50%; transform: translateX(-50%); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: var(--transition-bounce); gap: 8px; }
+    .btn-primary { background-color: var(--accent-green); color: var(--bg-primary); }
+    .btn-primary:hover { background-color: var(--accent-lime); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(92, 185, 68, 0.3); }
+    .btn-secondary { background-color: transparent; color: var(--bg-primary); border: 2px solid rgba(255,255,255,0.3); }
+    .btn-secondary:hover { border-color: var(--bg-primary); transform: translateY(-3px); }
+    .btn-outline { border: 2px solid var(--accent-green); color: var(--accent-green); }
+    .btn-outline:hover { background-color: var(--accent-green); color: var(--bg-primary); transform: translateY(-3px); }
+    .btn-nav-contact { padding: 10px 22px; font-size: 0.9rem; background-color: var(--accent-green); color: var(--bg-primary); border-radius: 50px; font-weight: 700; box-shadow: 0 4px 12px rgba(30, 124, 58, 0.15); }
+    .btn-nav-contact:hover { background-color: var(--accent-lime); transform: translateY(-2px); }
+    header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background-color: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--border-subtle); backdrop-filter: blur(10px); transition: var(--transition-smooth); }
+    header.scrolled { box-shadow: 0 8px 30px rgba(13, 33, 24, 0.05); }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; height: 80px; padding: 0 24px; max-width: 1200px; margin: 0 auto; }
+    .logo-container { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-img { height:48px; width:auto; }
+    .logo-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-green), var(--accent-lime)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: 700; font-family: 'DM Serif Display', serif; }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-main { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--text-heading); line-height: 1.1; }
+    .logo-sub { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .nav-links { display: flex; list-style: none; gap: 32px; }
+    .nav-links a { font-weight: 500; color: var(--text-heading); position: relative; padding: 8px 0; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background-color: var(--accent-green); transition: var(--transition-smooth); }
+    .nav-links a:hover { color: var(--accent-green); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--accent-green); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; background: none; border: none; cursor: pointer; z-index: 1001; }
+    .menu-toggle span { display: block; width: 100%; height: 3px; background-color: var(--text-heading); border-radius: 3px; transition: var(--transition-smooth); }
+    .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+    .page-banner { padding: 160px 0 80px; background: linear-gradient(135deg, #0d2118 0%, #1e7c3a 60%, #5cb944 100%); color: var(--bg-primary); text-align: center; position: relative; overflow: hidden; }
+    .page-banner::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%); pointer-events: none; }
+    .page-banner h1 { font-size: 3.2rem; color: var(--bg-primary); margin-bottom: 12px; position: relative; }
+    .page-banner p { font-size: 1.1rem; color: #b3d9c2; position: relative; max-width: 600px; margin: 0 auto; }
+    .page-banner .breadcrumb { font-size: 0.85rem; color: var(--accent-yellow); margin-bottom: 16px; font-weight: 500; position: relative; text-transform: uppercase; letter-spacing: 1px; }
+    .page-banner .breadcrumb a { color: #b3d9c2; }
+    .page-banner .breadcrumb a:hover { color: var(--bg-primary); }
+
+    .branches-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .branch-card { background-color: var(--bg-primary); border-radius: 16px; border: 1px solid var(--border-subtle); padding: 32px; display: flex; flex-direction: column; transition: var(--transition-smooth); box-shadow: var(--card-shadow); }
+    .branch-card:hover { transform: translateY(-8px); border-color: var(--accent-green); box-shadow: var(--card-shadow-hover); }
+    .branch-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .branch-pin { font-size: 2.2rem; line-height: 1; }
+    .branch-name { font-size: 1.4rem; }
+    .branch-address { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+    .branch-hours { padding-top: 16px; border-top: 1px dashed var(--border-subtle); margin-bottom: 24px; }
+    .hours-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-heading); margin-bottom: 4px; }
+    .hours-value { font-size: 0.95rem; color: var(--text-muted); }
+    .branch-directions-btn { width: 100%; text-align: center; }
+    .branches-cta { text-align: center; margin-top: 48px; }
+
+    .prefooter-cta-strip { background-color: var(--bg-dark); color: var(--bg-primary); padding: 64px 0; text-align: center; }
+    .prefooter-cta-strip h3 { font-size: 2.2rem; color: var(--bg-primary); margin-bottom: 16px; }
+    .prefooter-cta-strip p { color: #b3d9c2; margin-bottom: 32px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .prefooter-ctas { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+    footer { background-color: var(--bg-dark); color: #b3d9c2; padding: 80px 0 32px; font-size: 0.95rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr; gap: 48px; margin-bottom: 64px; }
+    .footer-column h4 { color: var(--bg-primary); font-size: 1.25rem; margin-bottom: 24px; position: relative; }
+    .footer-column h4::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background-color: var(--accent-lime); }
+    .footer-brand .logo-main { color: var(--bg-primary); }
+    .footer-brand .logo-sub { color: #b3d9c2; }
+    .footer-brand p { margin-top: 16px; line-height: 1.6; }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-icon { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; transition: var(--transition-bounce); }
+    .social-icon svg { width: 18px; height: 18px; fill: var(--bg-primary); }
+    .social-icon:hover { background-color: var(--accent-lime); transform: scale(1.1); }
+    .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links-list a { color: #b3d9c2; }
+    .footer-links-list a:hover { color: var(--accent-lime); padding-left: 4px; }
+    .footer-contact-details { display: flex; flex-direction: column; gap: 16px; }
+    .footer-contact-item { display: flex; gap: 12px; }
+    .footer-contact-icon { font-size: 1.25rem; color: var(--accent-lime); line-height: 1.2; }
+    .footer-contact-text h5 { color: var(--bg-primary); font-size: 0.9rem; margin-bottom: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 32px; text-align: center; font-size: 0.85rem; }
+    .whatsapp-float-btn { position: fixed; bottom: 24px; right: 24px; z-index: 9999; width: 60px; height: 60px; background-color: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4); transition: var(--transition-bounce); animation: whatsappPulse 3s infinite; }
+    .whatsapp-float-btn svg { width: 32px; height: 32px; fill: var(--bg-primary); }
+    .whatsapp-float-btn:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6); }
+    @keyframes whatsappPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+    .branch-card-image { width:100%; height:200px; border-radius:12px; overflow:hidden; margin-bottom:16px; }
+    .branch-card-image img { width:100%; height:100%; object-fit:cover; }
+    .maps-section { background-color: var(--bg-soft); }
+    .maps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .map-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: var(--card-shadow); }
+    .map-card iframe { width: 100%; height: 220px; border: none; display: block; }
+    .map-label { padding: 12px 16px; font-weight: 600; font-size: 0.9rem; color: var(--text-heading); background-color: var(--bg-primary); }
+    @media (max-width: 1024px) { .maps-grid { grid-template-columns: repeat(2, 1fr); } .branches-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } .page-banner h1 { font-size: 2.6rem; } }
+    @media (max-width: 768px) { .maps-grid { grid-template-columns: 1fr; } section { padding: 64px 0; } .section-header h2 { font-size: 2.2rem; } .nav-links { display: none; } .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%; background-color: var(--bg-primary); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); padding: 24px; gap: 16px; border-bottom: 1px solid var(--border-subtle); z-index: 999; } .menu-toggle { display: flex; } .branches-grid { grid-template-columns: 1fr; } .page-banner { padding: 140px 0 60px; } .page-banner h1 { font-size: 2rem; } .btn-nav-contact { display: none; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-container"><img src="images/standard-supermarket-logo-with-crown_1.png" alt="Mega Standard" class="nav-logo-img"></a>
+      <ul class="nav-links" id="nav-links-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="branches.html" class="active">Branches</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://wa.me/256705344416?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20your%20products" class="btn-nav-contact" target="_blank">Reach Us</a>
+        <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Branches</div>
+        <h1>Our Branches</h1>
+        <p>Conveniently located in 3 neighborhoods across Kampala. Visit us today for all your grocery needs.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-header centered">
+          <h2>Find a Branch Near You</h2>
+          <p>Our stores are easily accessible to serve you better with all your grocery supply needs and a variety of other products.</p>
+        </div>
+
+        <div class="branches-grid">
+          <div class="branch-card">
+            <div class="branch-header">
+              <span class="branch-pin">📍</span>
+              <h3 class="branch-name">Garden City Branch</h3>
+            </div>
+            <p class="branch-address">Garden City Shopping Mall,<br>Yusuf Lule Road, Kampala</p>
+            <div class="branch-hours">
+              <div class="hours-title">Opening Hours</div>
+              <div class="hours-value">Mon–Sun: 8:00 AM – 9:00 PM</div>
+            </div>
+            <a href="https://maps.google.com/?q=Garden+City+Mall+Kampala" target="_blank" class="btn btn-outline branch-directions-btn">Get Directions</a>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-header">
+              <span class="branch-pin">📍</span>
+              <h3 class="branch-name">Aponye Mall Branch</h3>
+            </div>
+            <p class="branch-address">Aponye Shopping Mall,<br>Burton Street, Kampala</p>
+            <div class="branch-hours">
+              <div class="hours-title">Opening Hours</div>
+              <div class="hours-value">Mon–Sun: 8:00 AM – 9:00 PM</div>
+            </div>
+            <a href="https://maps.google.com/?q=Aponye+Mall+Kampala" target="_blank" class="btn btn-outline branch-directions-btn">Get Directions</a>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-card-image"><img src="images/Old-taxi-park-branch.jpg" alt="Old Park Branch"></div>
+            <div class="branch-header">
+              <span class="branch-pin">📍</span>
+              <h3 class="branch-name">Old Park Branch</h3>
+            </div>
+            <p class="branch-address">Old Taxi Park Complex,<br>Kampala Road Area, Kampala</p>
+            <div class="branch-hours">
+              <div class="hours-title">Opening Hours</div>
+              <div class="hours-value">Mon–Sun: 8:00 AM – 9:00 PM</div>
+            </div>
+            <a href="https://maps.google.com/?q=Old+Taxi+Park+Kampala" target="_blank" class="btn btn-outline branch-directions-btn">Get Directions</a>
+          </div>
+        </div>
+
+        <div class="branches-cta">
+          <a href="https://wa.me/256705344416?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20your%20branches" class="btn btn-primary" target="_blank">Enquire About a Branch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="maps-section">
+      <div class="container">
+        <div class="section-header centered">
+          <h2>Find Us on the Map</h2>
+          <p>Use the maps below to locate the branch nearest to you.</p>
+        </div>
+        <div class="maps-grid">
+          <div class="map-card">
+            <iframe src="https://maps.google.com/maps?q=Garden+City+Mall+Kampala&output=embed" loading="lazy" allowfullscreen></iframe>
+            <div class="map-label">📍 Garden City Branch — Yusuf Lule Road</div>
+          </div>
+          <div class="map-card">
+            <iframe src="https://maps.google.com/maps?q=Aponye+Mall+Kampala&output=embed" loading="lazy" allowfullscreen></iframe>
+            <div class="map-label">📍 Aponye Mall Branch — Burton Street</div>
+          </div>
+          <div class="map-card">
+            <iframe src="https://maps.google.com/maps?q=Old+Taxi+Park+Kampala&output=embed" loading="lazy" allowfullscreen></iframe>
+            <div class="map-label">📍 Old Park Branch — Kampala Road Area</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="prefooter-cta-strip">
+      <div class="container">
+        <h3>Ready to visit us?</h3>
+        <p>We look forward to serving you at any of our branches. Contact us if you need directions or help.</p>
+        <div class="prefooter-ctas">
+          <a href="contact.html" class="btn btn-primary">Contact Us</a>
+          <a href="services.html" class="btn btn-secondary">Explore Our Services</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column footer-brand">
+          <div class="logo-container">
+            <img src="images/standard-supermarket-logo-with-crown_1.png" alt="Mega Standard" class="nav-logo-img">
+          </div>
+          <p>Standard Supermarket is a privately owned grocery store committed to providing exceptional customer service, quality products, and competitive prices since 2003.</p>
+          <div class="social-links">
+            <a href="https://facebook.com" class="social-icon" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M17,2H14A5,5 0 0,0 9,7V10H6V14H9V22H13V14H16L17,10H13V7A1,1 0 0,1 14,6H17V2Z"/></svg></a>
+            <a href="https://instagram.com" class="social-icon" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,6A1,1 0 0,0 17,7A1,1 0 0,0 18,8A1,1 0 0,0 19,7A1,1 0 0,0 18,6Z"/></svg></a>
+            <a href="https://wa.me/256705344416" class="social-icon" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m-3.95 3.19c-.22 0-.46.03-.7.13-.25.1-.73.47-.73 1.15 0 .68.49 1.33.56 1.43.07.1 1 1.54 2.42 2.15.34.14.6.23.8.3.34.1.65.09.9.05.27-.04.83-.34.95-.67.12-.34.12-.62.08-.67-.04-.06-.15-.09-.32-.18-.17-.08-.99-.49-1.14-.55-.16-.05-.27-.08-.39.1-.12.18-.46.58-.56.7-.1.12-.2.13-.37.05-.18-.08-.74-.28-1.41-.87-.52-.46-.87-.1-1.07-1.17-.07-.17-.13-.25-.3-.33-.18-.08-.37-.1-.5-.19z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="services.html#delivery">Delivery</a></li>
+            <li><a href="services.html#restaurant">Restaurant</a></li>
+            <li><a href="services.html#shopping">Shopping</a></li>
+            <li><a href="services.html#packaging">Packaging</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Address</h4>
+          <div class="footer-contact-details">
+            <div class="footer-contact-item">
+              <span class="footer-contact-icon">🏪</span>
+              <div class="footer-contact-text">
+                <h5>Main Branch</h5>
+                <p>Standard Supermarket (Mega Aponye Branch)</p>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-icon">📞</span>
+              <div class="footer-contact-text">
+                <h5>Call Us</h5>
+                <p>(+256) 705 344 416</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 megastandardug.com &mdash; Developed by AIM Consortium</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/256705344416?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20your%20products" class="whatsapp-float-btn" target="_blank" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m-3.95 3.19c-.22 0-.46.03-.7.13-.25.1-.73.47-.73 1.15 0 .68.49 1.33.56 1.43.07.1 1 1.54 2.42 2.15.34.14.6.23.8.3.34.1.65.09.9.05.27-.04.83-.34.95-.67.12-.34.12-.62.08-.67-.04-.06-.15-.09-.32-.18-.17-.08-.99-.49-1.14-.55-.16-.05-.27-.08-.39.1-.12.18-.46.58-.56.7-.1.12-.2.13-.37.05-.18-.08-.74-.28-1.41-.87-.52-.46-.87-.1-1.07-1.17-.07-.17-.13-.25-.3-.33-.18-.08-.37-.1-.5-.19z"/></svg>
+  </a>
+
+  <script>
+    const headerEl = document.getElementById("main-header");
+    const navLinksMenu = document.getElementById("nav-links-menu");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    window.addEventListener("scroll", () => headerEl.classList.toggle("scrolled", window.scrollY > 50));
+    mobileMenuBtn.addEventListener("click", function() { this.classList.toggle("open"); navLinksMenu.classList.toggle("mobile-open"); });
+    navLinksMenu.querySelectorAll("a").forEach(l => l.addEventListener("click", () => { mobileMenuBtn.classList.remove("open"); navLinksMenu.classList.remove("mobile-open"); }));
+  </script>
+</body>
+</html>
